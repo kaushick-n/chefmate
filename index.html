@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Chef Connect — An AI-powered culinary assistant that transforms ingredients on the fly with conversational input and cuisine style selection." />
+  <meta name="theme-color" content="#141619" />
+  <title>Chef Connect — AI Culinary Assistant</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+  <div class="mobile-frame" id="appFrame">
+
+    <!-- =====================================================
+         SCREEN 1: Conversational Hub (Home)
+         ===================================================== -->
+    <section class="screen active" id="screenChat" aria-label="Conversational Hub">
+
+      <!-- Header -->
+      <header class="chat-header">
+        <button class="profile-btn" id="profileBtn" aria-label="User profile">P</button>
+
+        <div class="model-selector">
+          <button class="model-selector-btn" id="modelSelectorBtn" aria-haspopup="listbox" aria-expanded="false">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="model-name" id="activeModelName">Gourmet GPT-4o</span>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="model-dropdown" id="modelDropdown" role="listbox" aria-label="Select AI Model">
+            <button class="model-dropdown-item active" role="option" aria-selected="true" data-model="Gourmet GPT-4o">
+              <span class="model-icon" aria-hidden="true">🍳</span>
+              <span>Gourmet GPT-4o</span>
+            </button>
+            <button class="model-dropdown-item" role="option" aria-selected="false" data-model="Chef Pro v1.2">
+              <span class="model-icon" aria-hidden="true">👨‍🍳</span>
+              <span>Chef Pro v1.2</span>
+            </button>
+            <button class="model-dropdown-item" role="option" aria-selected="false" data-model="Sous Chef Lite">
+              <span class="model-icon" aria-hidden="true">🥄</span>
+              <span>Sous Chef Lite</span>
+            </button>
+            <button class="model-dropdown-item" role="option" aria-selected="false" data-model="Pastry Wizard">
+              <span class="model-icon" aria-hidden="true">🧁</span>
+              <span>Pastry Wizard</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="header-spacer" aria-hidden="true"></div>
+      </header>
+
+      <!-- Chat Area -->
+      <main class="chat-area" id="chatArea" aria-label="Conversation">
+        <!-- Messages are rendered by JS -->
+      </main>
+
+      <!-- Input Bar -->
+      <footer class="input-bar" id="inputBar">
+        <button class="cuisine-btn" id="cuisineBtn" aria-label="Select cuisine style">
+          🧑‍🍳
+        </button>
+        <div class="input-field-wrapper">
+          <input
+            class="input-field"
+            id="chatInput"
+            type="text"
+            placeholder="Tell me your ingredients..."
+            aria-label="Message input"
+            autocomplete="off"
+          />
+        </div>
+        <button class="mic-btn" id="micBtn" aria-label="Voice input">
+          🎙️
+        </button>
+      </footer>
+    </section>
+
+
+    <!-- =====================================================
+         SCREEN 2: Recipe Selection Dashboard
+         ===================================================== -->
+    <section class="screen" id="screenRecipes" aria-label="Recipe Selection Dashboard">
+
+      <header class="recipes-header">
+        <button class="back-btn" id="recipesBackBtn" aria-label="Go back to chat">
+          ←
+        </button>
+        <div>
+          <h2>Here are your options:</h2>
+          <p class="recipes-subtitle">Based on your conversation</p>
+        </div>
+      </header>
+
+      <div class="recipes-scroll" id="recipesScroll">
+        <!-- Recipe Cards rendered by JS -->
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         SCREEN 3: Interactive Cook Mode
+         ===================================================== -->
+    <section class="screen" id="screenCook" aria-label="Interactive Cook Mode">
+
+      <header class="cook-header">
+        <button class="back-btn" id="cookBackBtn" aria-label="Go back to recipes">
+          ←
+        </button>
+        <div class="step-indicator">
+          <span class="current-step" id="currentStepNum">Step 1</span>
+          <span class="total-steps" id="totalStepsLabel">of 6</span>
+        </div>
+        <div style="width:36px" aria-hidden="true"></div>
+      </header>
+
+      <div class="step-progress-bar">
+        <div class="step-progress-fill" id="stepProgressFill" style="width: 16.66%"></div>
+      </div>
+
+      <div class="cook-scroll" id="cookScroll">
+        <img class="cook-step-image" id="cookStepImage" src="cooking_step.png" alt="Current cooking step" />
+
+        <div class="cook-step-content">
+          <p class="cook-step-instruction" id="cookStepInstruction">
+            <!-- Instruction text with substitution links, rendered by JS -->
+          </p>
+
+          <div class="subtask-list" id="subtaskList">
+            <!-- Subtasks rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <footer class="cook-controls">
+        <button class="next-step-btn" id="nextStepBtn">
+          <span>Next Step</span>
+          <span aria-hidden="true">→</span>
+        </button>
+        <button class="cook-mic-btn" id="cookMicBtn" aria-label="Live voice chat while cooking">
+          🎙️
+        </button>
+      </footer>
+    </section>
+
+  </div>
+
+  <!-- Cuisine Selector Modal (shared overlay) -->
+  <div class="cuisine-modal-overlay" id="cuisineOverlay" aria-hidden="true"></div>
+  <div class="cuisine-modal" id="cuisineModal" role="dialog" aria-label="Select a cuisine style">
+    <div class="cuisine-modal-handle" aria-hidden="true"></div>
+    <h3>Choose a Cuisine Style</h3>
+    <div class="cuisine-grid" id="cuisineGrid">
+      <button class="cuisine-chip selected" data-cuisine="Oriental">
+        <span class="emoji" aria-hidden="true">🥢</span>
+        <span>Oriental</span>
+      </button>
+      <button class="cuisine-chip" data-cuisine="Italian">
+        <span class="emoji" aria-hidden="true">🍝</span>
+        <span>Italian</span>
+      </button>
+      <button class="cuisine-chip" data-cuisine="Mediterranean">
+        <span class="emoji" aria-hidden="true">🫒</span>
+        <span>Mediterranean</span>
+      </button>
+      <button class="cuisine-chip" data-cuisine="Indian">
+        <span class="emoji" aria-hidden="true">🍛</span>
+        <span>Indian</span>
+      </button>
+      <button class="cuisine-chip" data-cuisine="French">
+        <span class="emoji" aria-hidden="true">🥐</span>
+        <span>French</span>
+      </button>
+      <button class="cuisine-chip" data-cuisine="Mexican">
+        <span class="emoji" aria-hidden="true">🌮</span>
+        <span>Mexican</span>
+      </button>
+      <button class="cuisine-chip" data-cuisine="Japanese">
+        <span class="emoji" aria-hidden="true">🍣</span>
+        <span>Japanese</span>
+      </button>
+      <button class="cuisine-chip" data-cuisine="Thai">
+        <span class="emoji" aria-hidden="true">🍜</span>
+        <span>Thai</span>
+      </button>
+      <button class="cuisine-chip" data-cuisine="American">
+        <span class="emoji" aria-hidden="true">🍔</span>
+        <span>American</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Screen Navigation (visible on desktop) -->
+  <nav class="screen-nav" id="screenNav" aria-label="Screen navigation">
+    <button class="screen-nav-pill active" data-screen="screenChat">Chat</button>
+    <button class="screen-nav-pill" data-screen="screenRecipes">Recipes</button>
+    <button class="screen-nav-pill" data-screen="screenCook">Cook</button>
+  </nav>
+
+  <!-- Substitution Tooltip -->
+  <div class="sub-tooltip" id="subTooltip" role="tooltip">
+    <div class="sub-tooltip-title">AI Substitution</div>
+    <p id="subTooltipText">Try using kale or Swiss chard as a replacement!</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
