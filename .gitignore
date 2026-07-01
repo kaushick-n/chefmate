@@ -1,0 +1,15 @@
+.env
+
+#Operating System files
+.DS_Store
+Thumbs.db
+.cache/
+*.log
+
+#IDE settings
+.vscode/
+.idea
+
+__pycache__/
+*.pyc
+*.pyo
